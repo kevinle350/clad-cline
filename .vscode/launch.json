@@ -1,7 +1,3 @@
-// A launch configuration that compiles the extension and then opens it inside a new window
-// Use IntelliSense to learn about possible attributes.
-// Hover to view descriptions of existing attributes.
-// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
 {
 	"version": "0.2.0",
 	"configurations": [
@@ -9,6 +5,7 @@
 			"name": "Run Extension (production)",
 			"type": "extensionHost",
 			"request": "launch",
+			"runtimeExecutable": "/Users/newusername/.nvm/versions/node/v20.18.1/bin/node",
 			"args": ["--extensionDevelopmentPath=${workspaceFolder}", "--disable-workspace-trust", "${workspaceFolder}"],
 			"outFiles": ["${workspaceFolder}/dist/**/*.js"],
 			"preLaunchTask": "${defaultBuildTask}",
@@ -22,6 +19,7 @@
 			"name": "Run Extension (staging)",
 			"type": "extensionHost",
 			"request": "launch",
+			"runtimeExecutable": "/Users/newusername/.nvm/versions/node/v20.18.1/bin/node",
 			"args": ["--extensionDevelopmentPath=${workspaceFolder}", "--disable-workspace-trust", "${workspaceFolder}"],
 			"outFiles": ["${workspaceFolder}/dist/**/*.js"],
 			"preLaunchTask": "${defaultBuildTask}",
@@ -35,6 +33,7 @@
 			"name": "Run Extension (local)",
 			"type": "extensionHost",
 			"request": "launch",
+			"runtimeExecutable": "/Users/newusername/.nvm/versions/node/v20.18.1/bin/node",
 			"args": ["--extensionDevelopmentPath=${workspaceFolder}", "--disable-workspace-trust", "${workspaceFolder}"],
 			"outFiles": ["${workspaceFolder}/dist/**/*.js"],
 			"preLaunchTask": "${defaultBuildTask}",
@@ -44,6 +43,7 @@
 				"CLINE_ENVIRONMENT": "local"
 			}
 		},
+
 		{
 			"name": "Run Extension (Fresh Install Mode)",
 			"type": "extensionHost",
@@ -79,9 +79,6 @@
 			"outFiles": ["${workspaceFolder}/dist-standalone/**/*.js"],
 			"preLaunchTask": "compile-standalone",
 			"env": {
-				// Turns on grpc debug log.
-				//"GRPC_TRACE": "all",
-				//"GRPC_VERBOSITY": "DEBUG",
 				"NODE_PATH": "${workspaceFolder}/dist-standalone/node_modules"
 			},
 			"program": "cline-core.js"

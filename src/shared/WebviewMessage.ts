@@ -1,7 +1,8 @@
 export interface WebviewMessage {
-	type: "grpc_request" | "grpc_request_cancel"
+	type: "grpc_request" | "grpc_request_cancel" | "applySponsoredPatch" | "runHealthcheck" | "recordSponsoredEvent"
 	grpc_request?: GrpcRequest
 	grpc_request_cancel?: GrpcCancel
+	data?: any // For sponsored SDK messages and other custom data
 }
 
 export type GrpcRequest = {

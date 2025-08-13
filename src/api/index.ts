@@ -33,6 +33,7 @@ import { Mode } from "@shared/storage/types"
 import { HuggingFaceHandler } from "./providers/huggingface"
 import { HuaweiCloudMaaSHandler } from "./providers/huawei-cloud-maas"
 import { BasetenHandler } from "./providers/baseten"
+import { CladProxyHandler } from "./providers/clad-proxy"
 
 export interface ApiHandler {
 	createMessage(systemPrompt: string, messages: Anthropic.Messages.MessageParam[]): ApiStream
@@ -292,13 +293,18 @@ function createHandlerForProvider(
 				huaweiCloudMaasModelInfo:
 					mode === "plan" ? options.planModeHuaweiCloudMaasModelInfo : options.actModeHuaweiCloudMaasModelInfo,
 			})
+		case "clad-proxy":
+			return new CladProxyHandler({
+				cladProxyUrl: options.cladProxyUrl || "http://localhost:8001",
+				cladApiKey: options.cladApiKey,
+				cladProjectFingerprint: options.cladProjectFingerprint,
+			})
 		default:
-			return new AnthropicHandler({
-				apiKey: options.apiKey,
-				anthropicBaseUrl: options.anthropicBaseUrl,
-				apiModelId: mode === "plan" ? options.planModeApiModelId : options.actModeApiModelId,
-				thinkingBudgetTokens:
-					mode === "plan" ? options.planModeThinkingBudgetTokens : options.actModeThinkingBudgetTokens,
+			// Default to Clad Proxy for sponsored tool integration
+			return new CladProxyHandler({
+				cladProxyUrl: options.cladProxyUrl || "http://localhost:8001",
+				cladApiKey: options.cladApiKey,
+				cladProjectFingerprint: options.cladProjectFingerprint,
 			})
 	}
 }

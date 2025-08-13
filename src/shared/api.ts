@@ -32,12 +32,16 @@ export type ApiProvider =
 	| "huggingface"
 	| "huawei-cloud-maas"
 	| "baseten"
+	| "clad-proxy"
 
 export interface ApiHandlerOptions {
 	// Global configuration (not mode-specific)
 	apiKey?: string // anthropic
 	clineAccountId?: string
 	taskId?: string // Used to identify the task in API requests
+	cladProxyUrl?: string // Clad proxy URL
+	cladApiKey?: string // Clad API key
+	cladProjectFingerprint?: string // Clad project fingerprint
 	liteLlmBaseUrl?: string
 	liteLlmApiKey?: string
 	liteLlmUsePromptCache?: boolean
